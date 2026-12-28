@@ -1,0 +1,11 @@
+{
+  "extraKnownMarketplaces": {
+    "pixsmith": {
+      "source": { "source": "github", "repo": "JothibPixSmith/PixSmith.Claude" }
+    }
+  },
+  "enabledPlugins": {
+    "pixsmith-core@pixsmith": true,
+    "pixsmith-dotnet@pixsmith": true
+  }
+}

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Plain C#: no MAUI, no Android and no package references. Everything that touches the
+    platform (file pickers, SecureStorage, folder permissions) is behind an interface here
+    and implemented in the app.
+  -->
+  <PropertyGroup>
+    <RootNamespace>PixSmith.MindRecord.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PixSmith.MindRecord.UnitTests" />
+  </ItemGroup>
+
+</Project>

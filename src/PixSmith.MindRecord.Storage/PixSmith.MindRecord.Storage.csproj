@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- SQLite implementation of IProcessingStore. Plain .NET, so it is tested off-device. -->
+  <PropertyGroup>
+    <RootNamespace>PixSmith.MindRecord.Storage</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PixSmith.MindRecord.Core\PixSmith.MindRecord.Core.csproj" />
+  </ItemGroup>
+
+</Project>

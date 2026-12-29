@@ -178,6 +178,14 @@ public sealed class SqliteProcessingStore : IProcessingStore
             ("$now", ToUnix(now)));
     }
 
+    public async Task ReleaseAllLeasesAsync(DateTimeOffset now, CancellationToken cancellationToken = default)
+    {
+        await ExecuteAsync(
+            "UPDATE recordings SET lease_until = NULL, updated_at = $now WHERE lease_until IS NOT NULL",
+            cancellationToken,
+            ("$now", ToUnix(now)));
+    }
+
     private async Task MigrateAsync(CancellationToken cancellationToken)
     {
         await using var connection = await OpenConnectionAsync(cancellationToken);

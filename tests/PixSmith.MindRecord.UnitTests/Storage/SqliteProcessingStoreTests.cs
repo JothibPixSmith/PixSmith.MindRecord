@@ -186,6 +186,18 @@ public sealed class SqliteProcessingStoreTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task ReleaseAllLeasesAsync_ClearsEveryLease()
+    {
+        await Store.TryClaimAsync(new NewRecording("one", "s", "n", 1), T0, T0.AddHours(2));
+        await Store.TryClaimAsync(new NewRecording("two", "s", "n", 1), T0, T0.AddHours(2));
+
+        await Store.ReleaseAllLeasesAsync(T0.AddMinutes(1));
+
+        (await Store.ListAsync()).Should().OnlyContain(r => r.LeaseUntil == null);
+        (await Store.TryClaimAsync(new NewRecording("one", "s", "n", 1), T0.AddMinutes(1), T0.AddHours(2))).Should().NotBeNull();
+    }
+
+    [Fact]
     public async Task FindAsync_Unknown_ReturnsNull()
     {
         (await Store.FindAsync("nope")).Should().BeNull();

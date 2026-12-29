@@ -12,7 +12,19 @@ dotnet test                                  # tests/PixSmith.MindRecord.UnitTes
 dotnet test --filter "FullyQualifiedName~RecordingProcessor"
 ```
 
-The MAUI app project doesn't exist yet; Core and Storage build and test on any OS with the .NET 10 SDK.
+Core, Storage and the tests build with any .NET 10 SDK. The app needs an SDK with the
+`maui-android` workload (Fedora's distro SDK can't install workloads), JDK 17/21 (`JAVA_HOME`)
+and the Android SDK (`ANDROID_HOME`, default `~/Android/Sdk`).
+
+```bash
+scripts/android.sh run           # build (Debug), install and start on the connected phone
+scripts/android.sh run --logs    # ...and follow the app's log
+scripts/android.sh logs          # follow the log of the running app
+scripts/android.sh devices       # what adb sees
+```
+
+In VS Code (C# Dev Kit + .NET MAUI extensions): F5 with **MindRecord (Android phone)** builds,
+installs and attaches the debugger (`.vscode/launch.json`, `.vscode/tasks.json`).
 
 ## Architecture
 
@@ -21,7 +33,7 @@ The MAUI app project doesn't exist yet; Core and Storage build and test on any O
 | `src/PixSmith.MindRecord.Core` | Contracts (`IRecordingSource`, `ITranscriber`, `ISummarizer`, `IDestination`, `IProcessingStore`), the `RecordingProcessor` pipeline, the Whisper and chat-completions HTTP clients, Markdown output, `Result<T>` | BCL only. No packages, no MAUI |
 | `src/PixSmith.MindRecord.Storage` | `SqliteProcessingStore` (Microsoft.Data.Sqlite) | Core |
 | `tests/PixSmith.MindRecord.UnitTests` | Tests for both; the processor tests use the real SQLite store on a temp file | Core, Storage |
-| (later) the MAUI app | UI, Android source/destination implementations, SecureStorage, DI composition root | everything |
+| `src/PixSmith.MindRecord.App` | MAUI, Android only. Pages, `ProcessingCoordinator`, `Inbox` (the `IRecordingSource`), `AppSettings`, and in `Platforms/Android` the SAF pickers, `SafFolderDestination` and share handling. DI composition root | everything |
 
 Core is this repo's Domain + Application layer in one project; it is called Core, not Domain, because it holds the use case and HTTP clients too.
 
@@ -38,6 +50,13 @@ Core is this repo's Domain + Application layer in one project; it is called Core
 - **Trimming.** Core and Storage are marked trimmable/AOT-compatible; use source-generated `System.Text.Json` (see `ChatJsonContext`), not reflection-based serialization.
 - **Schema.** `SqliteProcessingStore` versions its schema with `PRAGMA user_version`; add a new `if (version < N)` step, never edit an old one. `ProcessingStatus` values are stored as integers: never renumber.
 - **Release signing.** The signing key lives only in GitHub Actions secrets; never commit a keystore or its passwords.
+
+## App specifics
+
+- **Inbox.** A picked or shared file is copied into app-private `inbox/` at once, because a share's URI permission ends with the activity. The copy is the source for every attempt and is deleted once the note is written. `RecordingInfo.SourceId` is the inbox ID, which is how list rows join store records.
+- **One runner.** `ProcessingCoordinator` processes one recording at a time while the app is open (on start, after a pick/share/save, and every minute for due retries), and calls `ReleaseAllLeasesAsync` on start. Nothing runs in the background yet, so a long upload can be cut off if Android kills the app.
+- **Backups.** `Platforms/Android/Resources/xml/backup_rules.xml` and `data_extraction_rules.xml` exclude SecureStorage, the database and the inbox. The SecureStorage file name contains the application ID, so update both if `ApplicationId` changes.
+- **Cleartext.** `network_security_config.xml` allows http:// for every host; the warning in the UI is the safeguard.
 
 ## Later (not built yet)
 

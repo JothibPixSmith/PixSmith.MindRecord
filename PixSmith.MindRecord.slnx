@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/PixSmith.MindRecord.App/PixSmith.MindRecord.App.csproj" />
     <Project Path="src/PixSmith.MindRecord.Core/PixSmith.MindRecord.Core.csproj" />
     <Project Path="src/PixSmith.MindRecord.Storage/PixSmith.MindRecord.Storage.csproj" />
   </Folder>

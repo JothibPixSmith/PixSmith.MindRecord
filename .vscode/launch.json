@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "MindRecord (Android phone)",
+      "type": "maui",
+      "request": "launch",
+      "project": "${workspaceFolder}/src/PixSmith.MindRecord.App/PixSmith.MindRecord.App.csproj",
+      "targetFramework": "net10.0-android",
+      "configuration": "Debug",
+      // The extension's own task: builds, deploys to the selected device and readies the debugger.
+      "preLaunchTask": "maui: Build"
+    }
+  ]
+}

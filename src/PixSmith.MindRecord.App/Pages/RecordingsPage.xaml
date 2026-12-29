@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PixSmith.MindRecord.App.Pages.RecordingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:services="clr-namespace:PixSmith.MindRecord.App.Services"
+    Title="Recordings">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16" RowSpacing="12">
+
+        <Button Grid.Row="0" Text="Add MP3 recordings…" Clicked="OnAddClicked" />
+
+        <!-- What leaves the phone, shown before anything is sent. -->
+        <Border Grid.Row="1" Padding="12" StrokeShape="RoundRectangle 8">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Data that leaves your phone" FontAttributes="Bold" />
+                <VerticalStackLayout x:Name="EgressList" Spacing="4" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Grid.Row="2" x:Name="ActivityPanel" Padding="12" StrokeShape="RoundRectangle 8" IsVisible="False">
+            <VerticalStackLayout Spacing="4">
+                <HorizontalStackLayout Spacing="8">
+                    <ActivityIndicator IsRunning="True" HeightRequest="20" WidthRequest="20" />
+                    <Label x:Name="ActivityLabel" FontAttributes="Bold" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                <Label x:Name="ActivityEgressLabel" IsVisible="False" />
+                <Label x:Name="ActivityWarningLabel" TextColor="{StaticResource Warning}" IsVisible="False" />
+            </VerticalStackLayout>
+        </Border>
+
+        <CollectionView Grid.Row="3" x:Name="RecordingsList" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="No recordings yet. Add an MP3 here, or share one to MindRecord from any app." HorizontalTextAlignment="Center" Margin="0,24" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="services:RecordingRow">
+                    <VerticalStackLayout Padding="0,8" Spacing="2">
+                        <Label Text="{Binding Title}" FontAttributes="Bold" />
+                        <Label Text="{Binding Status}" />
+                        <Label Text="{Binding Detail}" IsVisible="{Binding HasDetail}" FontSize="12" />
+                        <HorizontalStackLayout Spacing="8">
+                            <Button Text="Try again" IsVisible="{Binding CanRetry}" Clicked="OnRetryClicked" Padding="12,4" />
+                            <Button Text="Remove" IsVisible="{Binding CanRemove}" Clicked="OnRemoveClicked" Padding="12,4" />
+                        </HorizontalStackLayout>
+                        <BoxView HeightRequest="1" Color="{StaticResource Gray200}" Margin="0,8,0,0" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

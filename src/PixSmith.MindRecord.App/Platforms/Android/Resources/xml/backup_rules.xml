@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 11 and older. Excluded: SecureStorage (the API keys), the database (it holds
+  transcripts and summaries until notes are written) and the inbox (copies of recordings).
+  Settings and prompts are still backed up. Keep in step with data_extraction_rules.xml.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="com.pixsmith.mindrecord.microsoft.maui.essentials.preferences.xml" />
+    <exclude domain="file" path="mindrecord.db" />
+    <exclude domain="file" path="mindrecord.db-wal" />
+    <exclude domain="file" path="mindrecord.db-shm" />
+    <exclude domain="file" path="inbox" />
+</full-backup-content>

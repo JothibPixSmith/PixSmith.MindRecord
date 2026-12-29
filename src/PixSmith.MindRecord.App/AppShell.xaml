@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="PixSmith.MindRecord.App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:PixSmith.MindRecord.App.Pages"
+    Title="MindRecord">
+
+    <TabBar>
+        <ShellContent Title="Recordings" ContentTemplate="{DataTemplate pages:RecordingsPage}" Route="recordings" />
+        <ShellContent Title="Settings" ContentTemplate="{DataTemplate pages:SettingsPage}" Route="settings" />
+    </TabBar>
+
+</Shell>

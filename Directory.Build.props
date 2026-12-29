@@ -16,7 +16,10 @@
   -->
   <PropertyGroup Condition="!$(MSBuildProjectDirectory.Replace('\', '/').Contains('/tests/'))">
     <WarningsAsErrors>$(WarningsAsErrors);CS1998;CS4014</WarningsAsErrors>
-    <!-- The libraries ship inside a trimmed Android app: surface trimming problems at build time. -->
+  </PropertyGroup>
+
+  <!-- The libraries ship inside a trimmed Android app: surface trimming problems at build time. -->
+  <PropertyGroup Condition="$(MSBuildProjectDirectory.Replace('\', '/').Contains('/src/')) And !$(MSBuildProjectName.EndsWith('.App'))">
     <IsTrimmable>true</IsTrimmable>
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>

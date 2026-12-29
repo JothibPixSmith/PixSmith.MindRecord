@@ -15,5 +15,13 @@ public interface IRecordingSource
     /// then to upload), so every call must return a fresh stream from the start of the file.
     /// Fails with <see cref="ErrorCodes.SourceUnavailable"/> if the file is gone or access was revoked.
     /// </summary>
+    /// <remarks>
+    /// Both versions exist because some sources open synchronously (app-private files) and others
+    /// may not (always-await). Async code calls <see cref="OpenReadAsync"/>; a source with no async
+    /// work puts its logic in <see cref="OpenRead"/> and only wraps it in <see cref="OpenReadAsync"/>.
+    /// </remarks>
+    Result<Stream> OpenRead(RecordingInfo recording);
+
+    /// <inheritdoc cref="OpenRead"/>
     Task<Result<Stream>> OpenReadAsync(RecordingInfo recording, CancellationToken cancellationToken = default);
 }

@@ -480,3 +480,7 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Signing keys never go in the repo (release signing is only in GitHub Actions secrets).
+*.keystore
+*.jks

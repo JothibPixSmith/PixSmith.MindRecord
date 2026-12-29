@@ -26,14 +26,19 @@ internal sealed class InMemoryRecordingSource : IRecordingSource
         throw new NotSupportedException();
     }
 
-    public Task<Result<Stream>> OpenReadAsync(RecordingInfo recording, CancellationToken cancellationToken = default)
+    public Result<Stream> OpenRead(RecordingInfo recording)
     {
         Opens++;
         if (OpenFailure is not null && Opens >= FailFromOpen)
         {
-            return Task.FromResult(Result.Failure<Stream>(OpenFailure));
+            return Result.Failure<Stream>(OpenFailure);
         }
 
-        return Task.FromResult(Result.Success<Stream>(new MemoryStream(_files[recording.SourceId], writable: false)));
+        return Result.Success<Stream>(new MemoryStream(_files[recording.SourceId], writable: false));
+    }
+
+    public Task<Result<Stream>> OpenReadAsync(RecordingInfo recording, CancellationToken cancellationToken = default)
+    {
+        return Task.FromResult(OpenRead(recording));
     }
 }

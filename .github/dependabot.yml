@@ -1,0 +1,22 @@
+# Keeps the SHA-pinned actions in CI and the NuGet packages up to date.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      test-packages:
+        patterns: ["xunit*", "Microsoft.NET.Test.Sdk", "coverlet*", "Moq", "Microsoft.Extensions.TimeProvider.Testing"]
+    ignore:
+      # FluentAssertions 8+ is commercially licensed (Xceed); 7.x and older are Apache 2.0.
+      - dependency-name: FluentAssertions
+        versions: [">=8.0.0"]

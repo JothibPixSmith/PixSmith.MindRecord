@@ -26,6 +26,15 @@ scripts/android.sh devices       # what adb sees
 In VS Code (C# Dev Kit + .NET MAUI extensions): F5 with **MindRecord (Android phone)** builds,
 installs and attaches the debugger (`.vscode/launch.json`, `.vscode/tasks.json`).
 
+## CI
+
+`.github/workflows/ci.yml` runs on pushes to `main` and on pull requests: the unit tests, a Release
+build of the Android app (which trims, like a real release) uploaded as an APK artifact, and
+`scripts/ci/check-vulnerable.sh` on every project. Actions are pinned to commit SHAs; Dependabot
+(`.github/dependabot.yml`) updates them and the NuGet packages, but never to FluentAssertions 8+
+(commercial licence). The CI APK is signed with a throwaway debug key: it is for sideloading, not
+for release. Release signing will use GitHub Actions secrets only.
+
 ## Architecture
 
 | Project | What | May reference |
